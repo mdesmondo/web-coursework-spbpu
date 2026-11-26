@@ -53,6 +53,7 @@
                             <!-- Кнопка добавления вопроса -->
                             <div class="dom-controls">
                                 <button id="dom-next-btn" class="dom-question-btn" type="button">Вопрос</button>
+                                <button id="dom-restart-btn" class="dom-question-btn dom-restart-btn" type="button">Начать заново</button>
                             </div>
 
                             <!-- Надпись "Вопросы закончились" и статистика над областью динамического добавления -->
@@ -67,6 +68,21 @@
                                 <div id="dom-questions-col" class="dom-questions-col"></div>
                                 <div id="dom-answers-row" class="dom-answers-row"></div>
                             </div>
+
+                            <!-- Отображение массивов до и после перемешивания -->
+                            <details class="dom-arrays-debug" open>
+                                <summary>Порядок массива вопросов (до и после перемешивания)</summary>
+                                <div class="dom-arrays-grid">
+                                    <div class="dom-array-box">
+                                        <h4>Исходный массив (<code>questionsData</code>)</h4>
+                                        <ol id="dom-original-array"></ol>
+                                    </div>
+                                    <div class="dom-array-box">
+                                        <h4>После перемешивания (<code>shuffledQuestions</code>)</h4>
+                                        <ol id="dom-shuffled-array"></ol>
+                                    </div>
+                                </div>
+                            </details>
                         </div>
                     </div>
                 </section>
