@@ -1,0 +1,155 @@
+/* Контейнер задания "Слова" (Вариант 1) */
+.words-lab {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 24px 0;
+  }
+  
+  /* Блок 3: верхнее поле для отсортированных овальных элементов */
+  .words-zone-3 {
+    min-height: 92px;
+    border: 2px solid #222222;
+    border-radius: 8px;
+    padding: 16px 20px;
+    background-color: #ffffff;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+  
+  /* Нижний ряд: слева Блок 2, справа Блок 1 */
+  .words-bottom-row {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+  
+  /* Блок 2: левое поле для свободного перетаскивания */
+  .words-zone-2-wrap {
+    flex: 0 0 310px;
+    border: 2px solid #222222;
+    border-radius: 8px;
+    padding: 10px;
+    background-color: #ffffff;
+    display: flex;
+  }
+  
+  .words-zone-2 {
+    position: relative;
+    width: 100%;
+    min-height: 420px;
+    background-color: #f8fafc;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  
+  /* Блок 1: правое поле с вводом, выводом слов и статистикой */
+  .words-zone-1 {
+    flex: 1 1 420px;
+    min-height: 440px;
+    border: 2px solid #222222;
+    border-radius: 8px;
+    padding: 24px;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  
+  .words-controls {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  
+  .words-input {
+    flex: 1 1 240px;
+    padding: 10px 14px;
+    font-size: 16px;
+    font-weight: 600;
+    background-color: #b5b5b5;
+    color: #111111;
+    border: 1px solid #888888;
+    border-radius: 4px;
+  }
+  
+  .words-btn {
+    padding: 10px 24px;
+    font-size: 16px;
+    font-weight: 700;
+    background-color: #cccccc;
+    color: #111111;
+    border: 1px solid #888888;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  .words-btn:hover {
+    background-color: #bdbdbd;
+  }
+  
+  /* Поле вывода нажатых слов в Блоке 1 */
+  .words-output {
+    min-height: 84px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 14px 16px;
+    background-color: #fafafa;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  
+  /* Плашка со статистикой кликов внизу Блока 1 */
+  .words-stats {
+    align-self: center;
+    background-color: #e4dedd;
+    color: #111111;
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    max-width: 440px;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+  }
+  
+  /* Овальные элементы */
+  .word-oval {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 118px;
+    height: 52px;
+    padding: 0 18px;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 15px;
+    color: #111111;
+    cursor: grab;
+    user-select: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+    white-space: nowrap;
+  }
+  
+  .word-oval:active {
+    cursor: grabbing;
+  }
+  
+  .words-zone-2 .word-oval {
+    cursor: pointer;
+  }
+  
+  @media (max-width: 768px) {
+    .words-zone-2-wrap {
+      flex: 1 1 100%;
+    }
+  }

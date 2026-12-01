@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Задание 4 по курсу верстки: разбор строки в ассоциативный массив, сортировка и перетаскивание овальных элементов.">
+    <title>Задание 4. Слова - AgentLab</title>
+    <link rel="stylesheet" href="../css/style.css?v=4">
+    <link rel="stylesheet" href="../css/words.css">
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container header-inner">
+            <a class="logo-link" href="../index.html">
+                <span class="logo"><span class="logo-inner"></span></span>
+                <span class="logo-text">
+                    <span class="site-name">AgentLab</span>
+                    <span class="site-desc">учебный сайт об ИИ-агентах</span>
+                </span>
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a class="nav-link" href="../index.html">Главная</a></li>
+                    <li><a class="nav-link" href="agents.html">Как устроен агент</a></li>
+                    <li><a class="nav-link" href="task1.html">Задание 1</a></li>
+                    <li><a class="nav-link" href="task2.html">Задание 2</a></li>
+                    <li><a class="nav-link" href="task3.html">Задание 3</a></li>
+                    <li><a class="nav-link active" href="task4.html">Задание 4</a></li>
+                    <li><a class="nav-link" href="coursework.html">Описание сайта</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основное содержимое -->
+    <main class="page-main" id="content">
+        <div class="container">
+
+            <article class="content-box clearfix">
+                <h1>Задание 4. Интерактивный разбор слов "Слова" (вариант 1)</h1>
+                <p class="intro-text">
+                    В четвертой лабораторной работе нужно было реализовать разбор произвольной строки слов и чисел,
+                    разделенных знаком тире, в отсортированный ассоциативный массив, а также настроить свободное
+                    перетаскивание овальных элементов между рабочими полями с сохранением порядка при возврате.
+                </p>
+
+                <section>
+                    <h2>Результат работы</h2>
+                    <div class="demo demo-wide">
+                        <p class="demo-text">
+                            Введите слова и числа через тире и нажмите "Разобрать". Перетаскивайте овальные элементы из верхнего
+                            поля 3 в левое поле 2 (или обратно), а также нажимайте на элементы в поле 2 для вывода слов:
+                        </p>
+
+                        <div class="words-lab">
+                            <!-- Блок 3: верхнее поле для отсортированных овальных элементов -->
+                            <div id="zone3" class="words-zone-3" aria-label="Блок 3"></div>
+
+                            <div class="words-bottom-row">
+                                <!-- Блок 2: левое поле для свободного перетаскивания -->
+                                <div class="words-zone-2-wrap">
+                                    <div id="zone2" class="words-zone-2" aria-label="Блок 2"></div>
+                                </div>
+
+                                <!-- Блок 1: правое поле с вводом, выводом слов и статистикой -->
+                                <div id="zone1" class="words-zone-1" aria-label="Блок 1">
+                                    <div>
+                                        <div class="words-controls">
+                                            <input
+                                                type="text"
+                                                id="wordsInput"
+                                                class="words-input"
+                                                value="лес - бочка - 20 – бык - крик - 3 -Бок"
+                                                placeholder="Введите слова через тире..."
+                                            >
+                                            <button type="button" id="parseBtn" class="words-btn">Разобрать</button>
+                                        </div>
+
+                                        <div id="outputBox" class="words-output" style="margin-top: 20px;"></div>
+                                    </div>
+
+                                    <div id="statsBox" class="words-stats">
+                                        Перетащите овальные блоки в поле 2 и нажмите на них
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Логика сортировки и формирования ассоциативного массива</h2>
+                    <p>
+                        При нажатии на кнопку "Разобрать" скрипт <code>words.js</code> считывает строку из текстового поля и
+                        делит ее по регулярному выражению <code>/[-–—]+/</code>, чтобы одинаково корректно обрабатывать как
+                        обычный дефис, так и среднее или длинное тире с любым количеством пробелов вокруг них.
+                    </p>
+                    <p>
+                        Далее все полученные элементы распределяются по трем категориям: слова со строчной буквы, слова с заглавной
+                        буквы и числа. Текстовые массивы сортируются по алфавиту с учетом русской локали через метод
+                        <code>localeCompare('ru')</code>, а числа сортируются по возрастанию числового значения. После этого
+                        собирается итоговый ассоциативный массив:
+                    </p>
+                    <ul>
+                        <li><strong>Ключи a1, a2, ...</strong> получают слова со строчной буквы в алфавитном порядке (например, <code>a1: "бочка"</code>, <code>a2: "бык"</code>).</li>
+                        <li><strong>Ключи b1, b2, ...</strong> получают слова с заглавной буквы в алфавитном порядке (например, <code>b1: "Бок"</code>).</li>
+                        <li><strong>Ключи n1, n2, ...</strong> получают числа в порядке возрастания (например, <code>n1: "3"</code>, <code>n2: "20"</code>).</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>Перетаскивание элементов и работа с цветом</h2>
+                    <p>
+                        По условию первого варианта все элементы после разбора размещаются в верхнем блоке 3 в овальных блоках,
+                        причем при каждом обновлении страницы для них выбирается новый первоначальный цвет. При перетаскивании
+                        овала в левый блок 2 ему назначается индивидуальный случайный цвет, а координаты рассчитываются относительно
+                        границ контейнера так, чтобы элементы можно было ставить в любое место и менять местами внутри поля.
+                    </p>
+                    <p>
+                        При клике на любой элемент, находящийся в блоке 2, в области вывода блока 1 появляется само слово из этого
+                        элемента, окрашенное в тот же цвет, и обновляется текстовая подсказка с количеством нажатий. Если перетащить
+                        элемент из поля 2 обратно в верхнее поле 3, скрипт считывает сохраненный индекс порядка <code>dataset.order</code>,
+                        возвращает овалу первоначальный цвет и вставляет его строго на прежнее место в отсортированном ряду.
+                    </p>
+                </section>
+
+                <nav class="pager">
+                    <a href="task3.html">&larr; Задание 3. DOM-тест</a>
+                    <a href="coursework.html">Описание сайта &rarr;</a>
+                </nav>
+            </article>
+        </div>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="logo logo-small"><span class="logo-inner"></span></span>
+                    <p>AgentLab - учебный сайт об устройстве ИИ-агентов. Выполнен в рамках дисциплины "Верстка и прототипирование сайтов", СПбПУ.</p>
+                </div>
+                <nav>
+                    <h2>Навигация</h2>
+                    <ul>
+                        <li><a href="agents.html">Как устроен агент</a></li>
+                        <li><a href="task1.html">Задания 1-4</a></li>
+                        <li><a href="coursework.html">Описание сайта</a></li>
+                    </ul>
+                </nav>
+                <div>
+                    <h2>Ссылки</h2>
+                    <ul>
+                        <li><a href="https://github.com/mdesmondo/web-coursework-spbpu">Репозиторий проекта на GitHub</a></li>
+                        <li><a href="../index.html#feedback">Форма обратной связи</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-copy">&copy; 2026 Карпенко М.Е.</p>
+        </div>
+    </footer>
+
+    <script src="../scripts/words.js"></script>
+</body>
+</html>
