@@ -20,17 +20,24 @@
                     <span class="site-desc">учебный сайт об ИИ-агентах</span>
                 </span>
             </a>
-            <nav class="main-nav">
-                <ul>
-                    <li><a class="nav-link" href="../index.html">Главная</a></li>
-                    <li><a class="nav-link" href="agents.html">Как устроен агент</a></li>
-                    <li><a class="nav-link active" href="task1.html">Задание 1</a></li>
-                    <li><a class="nav-link" href="task2.html">Задание 2</a></li>
-                    <li><a class="nav-link" href="task3.html">Задание 3</a></li>
-                    <li><a class="nav-link" href="task4.html">Задание 4</a></li>
-                    <li><a class="nav-link" href="coursework.html">Описание сайта</a></li>
-                </ul>
-            </nav>
+            <div class="nav-wrapper">
+                <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="main-nav">
+                    <span class="menu-toggle-bar"></span>
+                    <span class="menu-toggle-bar"></span>
+                    <span class="menu-toggle-bar"></span>
+                </button>
+                <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+                    <ul>
+                        <li><a class="nav-link" href="../index.html">Главная</a></li>
+                        <li><a class="nav-link" href="agents.html">Как устроен агент</a></li>
+                        <li><a class="nav-link active" href="task1.html">Задание 1</a></li>
+                        <li><a class="nav-link" href="task2.html">Задание 2</a></li>
+                        <li><a class="nav-link" href="task3.html">Задание 3</a></li>
+                        <li><a class="nav-link" href="task4.html">Задание 4</a></li>
+                        <li><a class="nav-link" href="coursework.html">Описание сайта</a></li>
+                    </ul>
+                </nav>
+            </div>
         </div>
     </header>
 
@@ -205,5 +212,13 @@
         </div>
     </footer>
 
+
+    <button class="scroll-top-btn" id="scroll-top-btn" type="button" aria-label="Наверх" title="Наверх">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script src="../scripts/main.js"></script>
 </body>
 </html>
