@@ -107,11 +107,15 @@ function shuffleArray(array) {
     return arr;
 }
 
-// Перемешиваем вопросы и ответы внутри каждого вопроса
-const shuffledQuestions = shuffleArray(questionsData).map(item => ({
-    ...item,
-    answers: shuffleArray(item.answers)
-}));
+// Функция создания перемешанной копии вопросов и их ответов
+function createShuffledQuestions() {
+    return shuffleArray(questionsData).map(item => ({
+        ...item,
+        answers: shuffleArray(item.answers)
+    }));
+}
+
+let shuffledQuestions = createShuffledQuestions();
 
 let currentQuestionIndex = 0;
 let correctAnswersCount = 0;
@@ -124,6 +128,49 @@ const finishedMessage = document.getElementById("dom-finished-msg");
 const statsMessage = document.getElementById("dom-stats-msg");
 const questionsColumn = document.getElementById("dom-questions-col");
 const answersRow = document.getElementById("dom-answers-row");
+const restartBtn = document.getElementById("dom-restart-btn");
+const originalArrayList = document.getElementById("dom-original-array");
+const shuffledArrayList = document.getElementById("dom-shuffled-array");
+
+// Вывод исходного и перемешанного массивов на страницу
+function renderArraysComparison() {
+    const fillList = (listEl, arr) => {
+        listEl.replaceChildren();
+        arr.forEach((item, idx) => {
+            const li = document.createElement("li");
+            const answersOrder = item.answers.map(a => a.text).join(" | ");
+            li.textContent = `[${idx}] ${item.question} (Ответы: ${answersOrder})`;
+            listEl.appendChild(li);
+        });
+    };
+
+    fillList(originalArrayList, questionsData);
+    fillList(shuffledArrayList, shuffledQuestions);
+}
+
+// Сброс и повторный запуск викторины
+function restartQuiz() {
+    shuffledQuestions = createShuffledQuestions();
+    currentQuestionIndex = 0;
+    correctAnswersCount = 0;
+    isQuestionActive = false;
+    isQuizFinished = false;
+
+    nextQuestionBtn.disabled = false;
+    restartBtn.disabled = false;
+
+    statusArea.classList.add("dom-hidden");
+    finishedMessage.textContent = "";
+    statsMessage.textContent = "";
+
+    questionsColumn.replaceChildren();
+    answersRow.replaceChildren();
+
+    renderArraysComparison();
+}
+
+restartBtn.addEventListener("click", restartQuiz);
+renderArraysComparison();
 
 // Клик по кнопке "Вопрос"
 nextQuestionBtn.addEventListener("click", () => {
@@ -191,6 +238,7 @@ function renderNextQuestion() {
     }
 
     let isTurnLocked = false;
+    restartBtn.disabled = true;
     let selectedCorrectCount = 0;
 
     questionObj.answers.forEach((answerObj) => {
@@ -235,6 +283,7 @@ function renderNextQuestion() {
 
                 // Все правильные ответы на вопрос выбраны
                 isTurnLocked = true;
+                restartBtn.disabled = true;
                 correctAnswersCount++;
 
                 if (multiNotice) {
@@ -326,6 +375,7 @@ function completeQuestionTurn(questionBlock, questionObj) {
     currentQuestionIndex++;
     isQuestionActive = false;
     nextQuestionBtn.disabled = false;
+    restartBtn.disabled = false;
 
     // Когда вопросы заканчиваются, сразу выводим "Вопросы закончились" и статистику
     if (currentQuestionIndex >= shuffledQuestions.length) {
