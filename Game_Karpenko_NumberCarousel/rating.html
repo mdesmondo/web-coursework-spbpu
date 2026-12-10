@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Числовая карусель — Рейтинг и итоги</title>
+    <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+    <header class="app-topbar">
+        <div class="app-topbar-inner">
+            <a class="brand-block" href="index.html">
+                <span class="brand-wheel" aria-hidden="true">
+                    <span class="brand-wheel-core">123</span>
+                </span>
+                <span>
+                    <span class="brand-title">Числовая карусель</span>
+                    <span class="brand-sub">Таблица рекордов и статистика</span>
+                </span>
+            </a>
+            <nav class="topbar-nav" aria-label="Навигация игрового модуля">
+                <a class="topbar-link" href="index.html">Заставка</a>
+                <a class="topbar-link" href="game.html">Игра</a>
+                <a class="topbar-link active" href="rating.html">Рейтинг</a>
+                <a class="topbar-link" href="../pages/number-carousel.html">О курсовой</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- Баннер с итогом последней игры -->
+        <section class="summary-banner" id="lastRunBanner">
+            <div>
+                <h1 id="summaryHeading">Рейтинг игроков «Числовой карусели»</h1>
+                <p id="summarySubtext">Сыграйте хотя бы одну партию, чтобы увидеть персональную статистику.</p>
+                <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-success" id="playAgainSameBtn">Играть снова</button>
+                    <a class="btn btn-secondary" href="index.html">Начать с новым именем</a>
+                </div>
+            </div>
+            <div class="summary-kpis" id="summaryKpis">
+                <div class="summary-kpi">
+                    <span>Очки</span>
+                    <strong id="kpiScore">—</strong>
+                </div>
+                <div class="summary-kpi">
+                    <span>Уровень</span>
+                    <strong id="kpiLevel">—</strong>
+                </div>
+                <div class="summary-kpi">
+                    <span>Точность</span>
+                    <strong id="kpiAccuracy">—</strong>
+                </div>
+                <div class="summary-kpi">
+                    <span>Время</span>
+                    <strong id="kpiTime">—</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Таблица рейтинга -->
+        <section class="card">
+            <div class="rating-controls">
+                <div class="rating-filters">
+                    <input
+                        type="text"
+                        id="searchPlayerInput"
+                        class="text-input"
+                        placeholder="Поиск по имени игрока..."
+                        style="width: 220px; padding: 8px 12px; font-size: 14px;"
+                    >
+                    <select id="sortSelect" class="text-input" style="width: auto; padding: 8px 12px; font-size: 14px;">
+                        <option value="score">Сортировка: по очкам</option>
+                        <option value="date">Сортировка: по дате</option>
+                        <option value="accuracy">Сортировка: по точности</option>
+                    </select>
+                    <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; cursor: pointer;">
+                        <input type="checkbox" id="onlyCurrentPlayer">
+                        Только моя строка
+                    </label>
+                </div>
+                <div class="rating-filters">
+                    <button type="button" class="btn btn-secondary btn-sm" id="toggleJsonBtn">Показать JSON</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="exportJsonBtn">Скачать JSON</button>
+                    <button type="button" class="btn btn-danger btn-sm" id="clearRatingBtn">Очистить рейтинг</button>
+                </div>
+            </div>
+
+            <div class="rating-table-wrap">
+                <table class="rating-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Игрок</th>
+                            <th>Лучший счёт</th>
+                            <th>Партий</th>
+                            <th>Пройдено</th>
+                            <th>Точность</th>
+                            <th>Штрафы</th>
+                            <th>Время</th>
+                            <th>Итог</th>
+                            <th>Дата</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ratingTableBody"></tbody>
+                </table>
+            </div>
+
+            <pre id="jsonPreviewBox" class="json-preview-box"></pre>
+        </section>
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script src="js/rating.js"></script>
+</body>
+</html>

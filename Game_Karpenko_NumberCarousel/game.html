@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Числовая карусель — Игровой процесс</title>
+    <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+    <header class="app-topbar">
+        <div class="app-topbar-inner">
+            <a class="brand-block" href="index.html">
+                <span class="brand-wheel" aria-hidden="true">
+                    <span class="brand-wheel-core">123</span>
+                </span>
+                <span>
+                    <span class="brand-title">Числовая карусель</span>
+                    <span class="brand-sub" id="topbarPlayerInfo">Игровой режим</span>
+                </span>
+            </a>
+            <nav class="topbar-nav" aria-label="Навигация игрового модуля">
+                <button type="button" class="topbar-link" id="soundToggleBtn" title="Включить или выключить звук">Звук: ВКЛ</button>
+                <a class="topbar-link" href="index.html">Сменить игрока</a>
+                <a class="topbar-link active" href="game.html">Игра</a>
+                <a class="topbar-link" href="rating.html">Рейтинг</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- Верхняя панель показателей HUD -->
+        <section class="hud-bar" aria-label="Показатели игры">
+            <div class="hud-tile">
+                <span class="hud-label">Игрок</span>
+                <span class="hud-value" id="hudPlayer" style="font-size: 16px;">—</span>
+            </div>
+            <div class="hud-tile">
+                <span class="hud-label">Очки</span>
+                <span class="hud-value" id="hudScore">0</span>
+            </div>
+            <div class="hud-tile">
+                <span class="hud-label">Серия (комбо)</span>
+                <span class="hud-value" id="hudCombo">×1</span>
+            </div>
+            <div class="hud-tile">
+                <span class="hud-label">Скорость / Множ.</span>
+                <span class="hud-value" id="hudSpeed">1.0×</span>
+            </div>
+            <div class="hud-tile">
+                <span class="hud-label">Жизни</span>
+                <span class="hud-value hearts-row" id="hudHearts">♥♥♥♥♥</span>
+            </div>
+            <div class="hud-tile" id="hudTimerTile">
+                <span class="hud-label">Таймер</span>
+                <span class="hud-value" id="hudTimer">01:30</span>
+            </div>
+        </section>
+
+        <!-- Прогресс по уровням и управление -->
+        <div class="level-tabs">
+            <div class="level-pills" id="levelPills">
+                <button type="button" class="level-pill current" data-level="1" title="Перейти на Уровень 1">1. Карусель</button>
+                <button type="button" class="level-pill locked" data-level="2" title="Перейти на Уровень 2">2. Зависимости</button>
+                <button type="button" class="level-pill locked" data-level="3" title="Перейти на Уровень 3">3. Выражения</button>
+                <span class="practice-badge" id="practiceBadge" style="display:none;">Без рейтинга</span>
+            </div>
+            <div class="hud-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="finishLevelBtn">Завершить уровень</button>
+                <button type="button" class="btn btn-danger btn-sm" id="endGameBtn">Завершить игру</button>
+            </div>
+        </div>
+
+        <!-- Полоса оставшегося времени -->
+        <div class="timer-track" aria-hidden="true">
+            <div class="timer-fill" id="timerFill"></div>
+        </div>
+
+        <!-- Основная игровая сцена -->
+        <section class="card game-stage-card">
+            <div class="task-header">
+                <div>
+                    <h1 class="task-title" id="taskTitle">Загрузка уровня...</h1>
+                    <p class="task-hint" id="taskHint"></p>
+                    <div class="event-badge" id="eventBadge">Управление</div>
+                </div>
+                <span class="round-badge" id="roundBadge">Раунд 1 / 4</span>
+            </div>
+
+            <!-- Динамически наполняемая арена -->
+            <div class="game-arena" id="gameArena"></div>
+
+            <!-- Строка обратной связи -->
+            <div class="feedback-banner" id="feedbackBanner">
+                <span id="feedbackText">Выполните задание, чтобы заработать очки.</span>
+                <span id="penaltyCounter" style="font-size: 12px;">Штрафы: 0</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Кастомное контекстное меню для Уровня 2 -->
+    <div id="customContextMenu" class="custom-context-menu" role="menu"></div>
+
+    <!-- Модальное окно перехода между уровнями / завершения -->
+    <div id="levelModal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="modal-icon" id="modalIcon">🎯</div>
+            <h2 id="modalTitle">Уровень завершён</h2>
+            <p id="modalMessage"></p>
+            <div class="modal-stats">
+                <div class="modal-stat-item">
+                    <span>Очки</span>
+                    <strong id="modalScore">0</strong>
+                </div>
+                <div class="modal-stat-item">
+                    <span>Решено</span>
+                    <strong id="modalSolved">0 / 4</strong>
+                </div>
+                <div class="modal-stat-item">
+                    <span>Штрафы</span>
+                    <strong id="modalPenalties">0</strong>
+                </div>
+            </div>
+            <div class="modal-actions" id="modalActions"></div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>

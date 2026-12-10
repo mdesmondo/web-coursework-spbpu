@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Числовая карусель — Вход в игру</title>
+    <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+    <header class="app-topbar">
+        <div class="app-topbar-inner">
+            <a class="brand-block" href="index.html">
+                <span class="brand-wheel" aria-hidden="true">
+                    <span class="brand-wheel-core">123</span>
+                </span>
+                <span>
+                    <span class="brand-title">Числовая карусель</span>
+                    <span class="brand-sub">Курсовая работа · Карпенко М.Е. · СПбПУ</span>
+                </span>
+            </a>
+            <nav class="topbar-nav" aria-label="Навигация игрового модуля">
+                <a class="topbar-link active" href="index.html">Заставка</a>
+                <a class="topbar-link" href="#authForm" onclick="document.getElementById('playerPin').focus()">Игра</a>
+                <a class="topbar-link" href="rating.html">Рейтинг</a>
+                <a class="topbar-link" href="../pages/number-carousel.html">О курсовой</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <div class="splash-grid">
+            <!-- Левая колонка: описание и 3 уровня -->
+            <section class="card">
+                <span class="splash-hero-badge">Интерактивная математическая игра · 3 уровня</span>
+                <h1 class="splash-title">Проверь скорость мышления в «Числовой карусели»</h1>
+                <p class="splash-lead">
+                    Пройдите три динамических уровня: отбирайте числа на вращающейся карусели,
+                    распознавайте математические закономерности и загадки, а затем соберите
+                    верные арифметические выражения быстрее таймера.
+                </p>
+
+                <div class="levels-preview">
+                    <article class="level-mini-card">
+                        <span class="level-mini-num">Уровень 1</span>
+                        <h3>Числовая карусель</h3>
+                        <p>Вращающиеся карточки с числами и символами. Выбирайте нужные числа по правилу <strong>двойным кликом</strong> или клавишами 1–8.</p>
+                    </article>
+                    <article class="level-mini-card">
+                        <span class="level-mini-num">Уровень 2</span>
+                        <h3>Зависимости и загадки</h3>
+                        <p>Арифметическая, геометрическая прогрессии, Фибоначчи и числовые загадки. Ответ через <strong>контекстное меню (ПКМ)</strong> или клавиши 1–4.</p>
+                    </article>
+                    <article class="level-mini-card">
+                        <span class="level-mini-num">Уровень 3</span>
+                        <h3>Собери выражение</h3>
+                        <p>Плавающие плитки чисел и знаков. Перетащите их (<strong>Drag &amp; Drop</strong>) в слоты, чтобы получить целевое число.</p>
+                    </article>
+                </div>
+
+                <div class="rules-box">
+                    <strong>Правила подсчёта баллов и прохождения:</strong>
+                    <ul>
+                        <li>В каждом уровне по <strong>4 случайно генерируемых раунда</strong>; скорость анимаций и множитель очков растут с каждым уровнем (<code>1.0× → 1.5× → 2.0×</code>).</li>
+                        <li>За верный ответ начисляются базовые очки, бонус за серию (комбо) и бонус за оставшееся время. За ошибку снимаются штрафные баллы и 1 жизнь.</li>
+                        <li>Уровень можно завершить досрочно в любой момент, но переход к следующему уровню открывается только после успешного прохождения текущего (минимум 3 из 4 раундов).</li>
+                        <li>Результаты рейтинговых партий сохраняются в <code>localStorage</code> в формате JSON и отображаются в общем рейтинге.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Правая колонка: миниавторизация -->
+            <section class="card auth-card">
+                <h2>Миниавторизация игрока</h2>
+                <p class="auth-sub">Введите уникальное имя и личный ПИН-код (4 цифры) для закрепления вашей строки в рейтинге.</p>
+
+                <div id="returningBanner" class="returning-banner"></div>
+
+                <form id="authForm" novalidate>
+                    <div class="form-field">
+                        <label for="playerName">Имя игрока (уникальное)</label>
+                        <input
+                            type="text"
+                            id="playerName"
+                            class="text-input"
+                            placeholder="Например, Максим"
+                            maxlength="24"
+                            autocomplete="off"
+                            required
+                        >
+                        <div id="nameError" class="form-error"></div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="playerPin">Личный ПИН-код (4 цифры)</label>
+                        <input
+                            type="password"
+                            id="playerPin"
+                            class="text-input"
+                            placeholder="Например, 1234"
+                            maxlength="4"
+                            inputmode="numeric"
+                            autocomplete="off"
+                            required
+                        >
+                        <div id="pinHint" style="font-size: 12px; color: #5d6d7e; margin-top: 4px;">
+                            Закрепляет имя за вами, чтобы никто другой не играл под вашим именем.
+                        </div>
+                        <div id="pinError" class="form-error"></div>
+                    </div>
+
+                    <div class="form-field">
+                        <label>Значок игрока</label>
+                        <div class="avatar-picker" id="avatarPicker"></div>
+                    </div>
+
+                    <div class="form-field">
+                        <label>Стартовая сложность</label>
+                        <div class="difficulty-picker" id="difficultyPicker">
+                            <button type="button" class="diff-btn selected" data-diff="standard">
+                                Стандарт<span>1.0× скорость</span>
+                            </button>
+                            <button type="button" class="diff-btn" data-diff="fast">
+                                Быстрый<span>1.25× скорость</span>
+                            </button>
+                            <button type="button" class="diff-btn" data-diff="expert">
+                                Эксперт<span>1.5× скорость</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 16px;">
+                        Начать игру (в рейтинг) &rarr;
+                    </button>
+                </form>
+
+                <div class="practice-box">
+                    <div class="practice-title">Тренировка без имени и ПИН-кода · без записи в рейтинг</div>
+                    <div class="practice-btns" id="practiceStartBtns">
+                        <button type="button" class="btn btn-secondary btn-sm" data-practice-level="1">Уровень 1</button>
+                        <button type="button" class="btn btn-secondary btn-sm" data-practice-level="2">Уровень 2</button>
+                        <button type="button" class="btn btn-secondary btn-sm" data-practice-level="3">Уровень 3</button>
+                    </div>
+                </div>
+
+                <div class="mini-top-card">
+                    <h3>
+                        <span>Топ-3 игрока</span>
+                        <a href="rating.html" style="font-size: 13px; font-weight: 700;">Весь рейтинг &rarr;</a>
+                    </h3>
+                    <ul id="miniTopList" class="mini-top-list"></ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script src="js/splash.js"></script>
+</body>
+</html>
