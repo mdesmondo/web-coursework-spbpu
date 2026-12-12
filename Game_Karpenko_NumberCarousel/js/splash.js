@@ -1,8 +1,8 @@
-/* ==========================================================================
+/*
    splash.js — Логика страницы 1 (заставка и миниавторизация)
-   ========================================================================== */
+*/
 
-document.addEventListener("DOMContentLoaded", function () {
+   document.addEventListener("DOMContentLoaded", function () {
     "use strict";
 
     var form = document.getElementById("authForm");
@@ -212,4 +212,56 @@ document.addEventListener("DOMContentLoaded", function () {
     syncDifficultyButtons();
     checkReturningPlayer();
     renderMiniTop();
+});
+
+// На узком экране каждая вкладка занимает одну страницу.
+document.addEventListener("DOMContentLoaded", function () {
+    const grid = document.querySelector(".splash-grid");
+    const info = grid.firstElementChild;
+    const auth = grid.querySelector(".auth-card");
+    const tabs = document.createElement("div");
+    tabs.className = "section-tabs";
+    grid.before(tabs);
+    const narrow = matchMedia("(max-width: 960px)");
+    let active = 0;
+    function show(i) {
+        active = i;
+        tabs.hidden = !narrow.matches;
+        info.hidden = narrow.matches && i === 0;
+        auth.hidden = narrow.matches && i === 1;
+        Array.from(tabs.children).forEach(function (button, index) {
+            button.className = "btn btn-sm " + (index === i ? "btn-primary" : "btn-secondary");
+            button.setAttribute("aria-pressed", index === i);
+        });
+    }
+    ["Вход и топ-3", "Уровни и правила"].forEach(function (label, i) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.onclick = () => show(i);
+        tabs.append(button);
+    });
+    document.querySelector('a[href="#authForm"]').addEventListener("click", function (event) {
+        event.preventDefault();
+        show(0);
+        document.getElementById("playerPin").focus({preventScroll: true});
+    });
+    narrow.addEventListener("change", () => show(active));
+    show(0);
+});
+
+// Размер меняется при смене вкладки, появлении ошибок и повороте экрана.
+document.addEventListener("DOMContentLoaded", function () {
+    const page = document.createElement("div");
+    page.className = "fit-page";
+    document.body.prepend(page);
+    page.append(document.querySelector(".app-topbar"), document.querySelector("main"));
+    function fit() {
+        const scale = Math.min(1, (window.innerHeight - 3) / page.offsetHeight,
+            window.innerWidth / Math.max(page.offsetWidth, page.scrollWidth));
+        page.style.setProperty("--fit", scale);
+    }
+    new ResizeObserver(fit).observe(page);
+    window.addEventListener("resize", fit);
+    fit();
 });

@@ -1,9 +1,8 @@
-/* ==========================================================================
+/*
    Числовая карусель — Game_Karpenko_NumberCarousel
-   Стили в едином стиле сайта AgentLab (без градиентов, простые анимации)
-   ========================================================================== */
+*/
 
-:root {
+   :root {
     --bg-page: #f0f2f5;
     --bg-card: #ffffff;
     --bg-soft: #f7f9fb;
@@ -1565,4 +1564,157 @@ button.level-pill:hover {
     color: var(--warning);
     font-size: 12px;
     font-weight: bold;
+}
+
+/* Заставка: рейтинг над формой входа, до описания на узких экранах. */
+.splash-grid .auth-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.splash-grid .mini-top-card {
+    order: -1;
+    margin: 0 0 10px;
+    padding: 0 0 10px;
+    border-top: 0;
+    border-bottom: 1px solid var(--border);
+}
+.mini-top-card h3 { margin-bottom: 5px; }
+.mini-top-list { gap: 4px; }
+.mini-top-item { padding: 4px 8px; gap: 4px; }
+.mini-top-name { min-width: 0; overflow-wrap: anywhere; }
+.mini-top-score { white-space: nowrap; }
+
+body:has(.splash-grid) .app-container,
+body:has(.splash-grid) .app-topbar-inner {
+    max-width: 1360px;
+    padding: 6px 12px;
+}
+.splash-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(420px, 1fr);
+    gap: 12px;
+    line-height: 1.28;
+}
+.splash-grid .card { padding: 12px; }
+.splash-grid .levels-preview { gap: 6px; margin-bottom: 9px; }
+.splash-grid .level-mini-card, .splash-grid .rules-box { padding: 8px; }
+.splash-grid .splash-title { font-size: 23px; }
+.splash-grid .splash-lead, .splash-grid .auth-sub,
+.splash-grid .form-field, .splash-grid .splash-hero-badge { margin-bottom: 7px; }
+.splash-grid .auth-card h2 { font-size: 18px; padding-bottom: 4px; }
+.splash-grid #authForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 8px;
+}
+#authForm > :nth-child(n+3) { grid-column: 1 / -1; }
+#authForm .form-error:empty { display: none; }
+#authForm label { font-size: 13px; margin-bottom: 3px; }
+#authForm .text-input, #authForm .btn { padding: 6px; }
+#authForm .avatar-option, #authForm .diff-btn { padding: 4px 2px; }
+.splash-grid .practice-box { padding: 6px; margin-top: 7px; }
+.splash-grid .practice-title { margin-bottom: 4px; }
+.splash-grid .btn-sm { padding: 5px 2px; }
+@media (max-width: 960px) {
+    .splash-grid { grid-template-columns: minmax(0, 1fr); }
+    .splash-grid .auth-card { order: -1; }
+    body:has(.splash-grid) .app-topbar-inner { gap: 5px; }
+    body:has(.splash-grid) .topbar-nav { gap: 4px; }
+    body:has(.splash-grid) .topbar-link { padding: 4px 6px; font-size: 13px; }
+}
+@media (max-width: 460px) {
+    .splash-grid #authForm { grid-template-columns: minmax(0, 1fr); }
+    .splash-grid .card { padding: 8px; }
+    .splash-grid .avatar-picker, .splash-grid .difficulty-picker { gap: 3px; }
+    .splash-grid .diff-btn span { font-size: 10px; }
+    .splash-grid .btn-sm { font-size: 12px; }
+}
+@media (max-height: 720px) and (min-width: 961px) {
+    .splash-grid .avatar-option { flex-direction: row; justify-content: center; }
+    .splash-grid .avatar-option svg { width: 21px; height: 21px; }
+    .splash-grid .level-mini-card p, .splash-grid .rules-box { line-height: 1.22; font-size: 13px; }
+    .splash-grid .mini-top-item { padding: 2px 6px; }
+}
+
+/* Страница масштабируется по фактической высоте после отрисовки. */
+html:has(.fit-page), body:has(.fit-page) { min-height: 0; overflow: clip; }
+.fit-page {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    width: clamp(390px, 100%, 1360px);
+    transform-origin: top center;
+    transform: translateX(-50%) scale(var(--fit, 1));
+    overflow-wrap: anywhere;
+}
+.fit-page [hidden] { display: none !important; }
+.fit-page .app-container, .fit-page .app-topbar-inner {
+    max-width: 1360px;
+    padding: 6px 10px;
+}
+.fit-page .app-topbar-inner, .fit-page .topbar-nav { gap: 5px; }
+.fit-page .topbar-link { padding: 4px 7px; }
+.section-tabs, .page-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+.page-controls { margin: 8px 0 0; font-size: 13px; }
+.fit-page .summary-banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    margin-bottom: 8px;
+    padding: 10px 14px;
+    line-height: 1.3;
+    gap: 8px;
+}
+.summary-banner h1 { font-size: 20px; }
+.summary-banner > div > div[style] { margin-top: 6px !important; }
+.summary-banner .btn { padding: 6px 9px; white-space: normal; }
+.summary-kpis { gap: 5px; }
+.summary-kpi { min-width: 82px; padding: 5px; flex: 1; }
+.summary-kpi strong { font-size: 18px; }
+.fit-page .card { padding: 10px; }
+.rating-controls, .rating-filters { gap: 5px; }
+.rating-controls { margin-bottom: 6px; }
+.rating-table-wrap, .json-preview-box { overflow: visible; }
+.rating-table { font-size: 13px; }
+.rating-table th, .rating-table td { padding: 5px; white-space: normal; }
+.rating-table td:nth-child(2) > span { max-width: 100%; }
+.rating-table td:nth-child(2) > span > span:first-child { flex-shrink: 0; }
+.json-preview-box {
+    margin: 0;
+    max-height: none;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+    font-size: 14px;
+}
+@media (max-width: 960px) {
+    .fit-page .summary-banner { grid-template-columns: 1fr; }
+    .fit-page .summary-banner .btn { font-size: 13px; }
+    .rating-filters .btn { padding: 6px; font-size: 12px; }
+    .rating-filters .text-input { width: 100% !important; padding: 5px !important; }
+    .rating-table, .rating-table tbody { display: block; }
+    .rating-table thead { display: none; }
+    .rating-table tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-bottom: 5px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+    }
+    .rating-table td { padding: 3px 6px; }
+    .rating-table td:nth-child(2), .rating-table td[colspan] { grid-column: 1 / -1; }
+    .rating-table td:first-child:not([colspan]) { grid-column: 1; grid-row: 1; }
+    .rating-table td:nth-child(3) { grid-column: 2; grid-row: 1; }
+    .rating-table td[data-label]::before { content: attr(data-label) " "; color: var(--text-muted); }
+    .summary-kpi { min-width: 0; }
+}
+
+.topbar-nav a[href="game.html"],
+.topbar-nav a[href="#authForm"] {
+    display: none;
 }

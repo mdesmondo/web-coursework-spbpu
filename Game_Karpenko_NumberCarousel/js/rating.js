@@ -1,8 +1,8 @@
-/* ==========================================================================
+/*
    rating.js — Логика страницы 3 (финал игры и таблица рейтинга из localStorage)
-   ========================================================================== */
+*/
 
-document.addEventListener("DOMContentLoaded", function () {
+   document.addEventListener("DOMContentLoaded", function () {
     "use strict";
 
     var summaryHeading = document.getElementById("summaryHeading");
@@ -55,7 +55,52 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
+    // Сортировка и фильтры применяются ко всему списку до разбиения.
+    const wrap = document.querySelector(".rating-table-wrap");
+    const controls = document.createElement("div");
+    controls.className = "page-controls";
+    controls.innerHTML = '<button class="btn btn-secondary btn-sm">← Назад</button>' +
+        '<span aria-live="polite"></span><button class="btn btn-secondary btn-sm">Далее →</button>';
+    jsonPreviewBox.after(controls);
+    const [prev, counter, next] = controls.children;
+    let page = 0;
+    let jsonMode = false;
+    function pageSize() {
+        if (jsonMode) return window.innerHeight < 700 ? 10 : 16;
+        if (window.innerWidth <= 960) return window.innerHeight >= 850 ? 2 : 1;
+        return Math.max(3, Math.min(14, Math.floor((window.innerHeight - 380) / 46)));
+    }
+    function paginate(items) {
+        const size = pageSize();
+        const pages = Math.max(1, Math.ceil(items.length / size));
+        page = Math.max(0, Math.min(page, pages - 1));
+        prev.disabled = page === 0;
+        next.disabled = page === pages - 1;
+        counter.textContent = (page + 1) + " / " + pages;
+        controls.hidden = pages === 1;
+        return items.slice(page * size, (page + 1) * size);
+    }
+    function resetPage() { page = 0; renderTable(); }
+    prev.onclick = () => { page--; renderTable(); };
+    next.onclick = () => { page++; renderTable(); };
+    let oldSize = pageSize();
+    window.addEventListener("resize", function () {
+        const size = pageSize();
+        if (size !== oldSize) {
+            page = Math.floor(page * oldSize / size);
+            oldSize = size;
+            renderTable();
+        }
+    });
+
     function renderTable() {
+        wrap.hidden = jsonMode;
+        jsonPreviewBox.style.display = jsonMode ? "block" : "none";
+        if (jsonMode) {
+            const lines = JSON.stringify(NCStorage.getLeaderboard(), null, 2).split("\n");
+            jsonPreviewBox.textContent = paginate(lines).join("\n");
+            return;
+        }
         var all = NCStorage.getLeaderboard();
         var query = searchPlayerInput.value.trim().toLowerCase();
         var onlyMine = onlyCurrentPlayer.checked && session && session.playerName;
@@ -78,6 +123,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         ratingTableBody.innerHTML = "";
 
+        const rows = paginate(filtered);
         if (!filtered.length) {
             var trEmpty = document.createElement("tr");
             var tdEmpty = document.createElement("td");
@@ -93,7 +139,8 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        filtered.forEach(function (rec, idx) {
+        rows.forEach(function (rec, offset) {
+            const idx = page * pageSize() + offset;
             var tr = document.createElement("tr");
             var activeKey = lastRun
                 ? NCStorage.normalizePlayerKey(lastRun.playerName)
@@ -137,13 +184,15 @@ document.addEventListener("DOMContentLoaded", function () {
                 } else {
                     td.textContent = val;
                 }
+                const labels = ["Место", "", "Очки", "Партий", "Пройдено", "Точность", "Штрафы", "Время", "Итог", "Дата"];
+                if (labels[cIdx]) td.dataset.label = labels[cIdx];
                 tr.appendChild(td);
             });
 
             ratingTableBody.appendChild(tr);
         });
 
-        jsonPreviewBox.textContent = JSON.stringify(all, null, 2);
+
     }
 
     playAgainSameBtn.addEventListener("click", function () {
@@ -154,14 +203,16 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    searchPlayerInput.addEventListener("input", renderTable);
-    sortSelect.addEventListener("change", renderTable);
-    onlyCurrentPlayer.addEventListener("change", renderTable);
+    searchPlayerInput.addEventListener("input", resetPage);
+    sortSelect.addEventListener("change", resetPage);
+    onlyCurrentPlayer.addEventListener("change", resetPage);
 
     toggleJsonBtn.addEventListener("click", function () {
-        var visible = jsonPreviewBox.style.display === "block";
-        jsonPreviewBox.style.display = visible ? "none" : "block";
-        toggleJsonBtn.textContent = visible ? "Показать JSON" : "Скрыть JSON";
+        jsonMode = !jsonMode;
+        oldSize = pageSize();
+        toggleJsonBtn.textContent = jsonMode ? "К таблице" : "Показать JSON";
+        document.querySelector(".rating-filters").hidden = jsonMode;
+        resetPage();
     });
 
     exportJsonBtn.addEventListener("click", function () {
@@ -188,4 +239,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
     renderSummary();
     renderTable();
+});
+
+// Размер меняется при смене вкладки, появлении ошибок и повороте экрана.
+document.addEventListener("DOMContentLoaded", function () {
+    const page = document.createElement("div");
+    page.className = "fit-page";
+    document.body.prepend(page);
+    page.append(document.querySelector(".app-topbar"), document.querySelector("main"));
+    function fit() {
+        const scale = Math.min(1, (window.innerHeight - 3) / page.offsetHeight,
+            window.innerWidth / Math.max(page.offsetWidth, page.scrollWidth));
+        page.style.setProperty("--fit", scale);
+    }
+    new ResizeObserver(fit).observe(page);
+    window.addEventListener("resize", fit);
+    fit();
 });

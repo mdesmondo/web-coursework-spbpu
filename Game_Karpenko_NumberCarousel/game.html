@@ -5,8 +5,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Числовая карусель — Игровой процесс</title>
     <link rel="stylesheet" href="css/game.css">
+<style>
+  /* Компактная вёрстка только для страницы игры */
+  .custom-context-menu { width: 260px; overflow-wrap: anywhere; }
+  .seq-option-main { min-width: 0; overflow-wrap: anywhere; }
+  html, body { min-height: 0; overflow: clip; }
+  #gameViewport {
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+    overflow: clip;
+  }
+  #play {
+    width: clamp(480px, 100%, 1060px);
+    margin: auto;
+    transform-origin: top left;
+    line-height: 1.3;
+  }
+  .app-container, .app-topbar-inner, .game-stage-card,
+  .game-arena, .hud-tile, .feedback-banner { padding: 6px 9px; }
+  .hud-bar, .level-tabs, .timer-track, .task-header,
+  .picked-tray { margin-bottom: 6px; gap: 6px; }
+  .task-header { flex-wrap: nowrap; }
+  .feedback-banner { margin-top: 6px; min-height: 32px; }
+  .game-arena { min-height: 0; }
+  .app-topbar-inner, .topbar-nav, .level-pills, .hud-actions { gap: 4px; }
+  .topbar-link, .level-pill, .btn-sm { padding: 5px 8px; }
+  .hud-value { overflow-wrap: anywhere; }
+  @media (max-width: 640px) {
+    .hud-bar { grid-template-columns: repeat(3, 1fr); }
+    .seq-options-grid { grid-template-columns: repeat(2, 1fr); }
+    .expr-slots-row, .expr-pool { padding: 6px; gap: 5px; }
+  }
+  @media (max-height: 480px) {
+    #play { min-width: 940px; }
+    .modal-box { padding: 8px; }
+    .modal-icon { display: none; }
+  }
+</style>
 </head>
-<body>
+<body><div id="gameViewport"><div id="play">
     <header class="app-topbar">
         <div class="app-topbar-inner">
             <a class="brand-block" href="index.html">
@@ -95,7 +133,7 @@
                 <span id="penaltyCounter" style="font-size: 12px;">Штрафы: 0</span>
             </div>
         </section>
-    </main>
+    </main></div></div>
 
     <!-- Кастомное контекстное меню для Уровня 2 -->
     <div id="customContextMenu" class="custom-context-menu" role="menu"></div>
@@ -127,5 +165,33 @@
     <script src="js/storage.js"></script>
     <script src="js/levels.js"></script>
     <script src="js/game.js"></script>
+<script>
+  // Масштабируем игровое поле отдельно от меню и окна результатов.
+  (() => {
+  const frame = document.getElementById('gameViewport');
+  const play = document.getElementById('play');
+  const box = document.querySelector('.modal-box');
+  const menu = document.getElementById('customContextMenu');
+
+  function fitGame() {
+    const w = frame.clientWidth;
+    const h = frame.clientHeight;
+    const k = Math.min(1, w / play.offsetWidth, (h - 2) / play.offsetHeight);
+    const x = (w - play.offsetWidth * k) / 2 - play.offsetLeft;
+    play.style.transform = 'translateX(' + x + 'px) scale(' + k + ')';
+    if (menu.offsetHeight) {
+      menu.style.top = Math.max(4, Math.min(menu.offsetTop, h - menu.offsetHeight - 4)) + 'px';
+      menu.style.left = Math.max(4, Math.min(menu.offsetLeft, w - menu.offsetWidth - 4)) + 'px';
+    }
+    if (box.offsetHeight) {
+      box.style.transform = 'scale(' + Math.min(1, (h - 16) / box.offsetHeight) + ')';
+    }
+  }
+
+  const observer = new ResizeObserver(fitGame);
+  [frame, play, box, menu].forEach(el => observer.observe(el));
+  fitGame();
+  })();
+</script>
 </body>
 </html>

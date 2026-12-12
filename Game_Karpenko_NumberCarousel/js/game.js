@@ -1,8 +1,8 @@
-/* ==========================================================================
+/*
    game.js — Игровой движок «Числовой карусели» (3 уровня, таймер, события)
-   ========================================================================== */
+*/
 
-document.addEventListener("DOMContentLoaded", function () {
+   document.addEventListener("DOMContentLoaded", function () {
     "use strict";
 
     var params = new URLSearchParams(window.location.search);
@@ -172,13 +172,20 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         hudHearts.textContent = heartsStr;
 
-        hudTimer.textContent = NCStorage.formatTime(state.timeLeft);
-        var pct = Math.max(0, (state.timeLeft / state.levelTimeLimit) * 100);
-        timerFill.style.width = pct + "%";
+        if (state.practiceMode) {
+            hudTimerTile.querySelector(".hud-label").textContent = "Режим";
+            hudTimer.textContent = "Без таймера";
+            hudTimer.style.fontSize = "14px";
+            timerFill.parentElement.style.display = "none";
+        } else {
+            hudTimer.textContent = NCStorage.formatTime(state.timeLeft);
+            var pct = Math.max(0, (state.timeLeft / state.levelTimeLimit) * 100);
+            timerFill.style.width = pct + "%";
 
-        var isWarn = state.timeLeft <= 15;
-        hudTimerTile.classList.toggle("timer-warn", isWarn);
-        timerFill.classList.toggle("warn", isWarn);
+            var isWarn = state.timeLeft <= 15;
+            hudTimerTile.classList.toggle("timer-warn", isWarn);
+            timerFill.classList.toggle("warn", isWarn);
+        }
 
         penaltyCounter.textContent = "Штрафы: " + state.totalPenalties;
 
@@ -300,7 +307,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         eventBadge.textContent = cfg.eventInfo;
         updateHUD();
-        startLevelTimer();
+        if (!state.practiceMode) startLevelTimer();
         renderCurrentRound();
     }
 
@@ -310,7 +317,7 @@ document.addEventListener("DOMContentLoaded", function () {
         var cfg = LEVEL_CONFIG[state.level];
         if (state.roundIdx >= cfg.roundsCount) {
             // Бонус за оставшееся время
-            var timeBonus = Math.round(state.timeLeft * 2 * getCurrentScoreMultiplier());
+            var timeBonus = state.practiceMode ? 0 : Math.round(state.timeLeft * 2 * getCurrentScoreMultiplier());
             state.score += timeBonus;
             finishCurrentLevel(false, timeBonus);
         } else {

@@ -1,8 +1,8 @@
-/* ==========================================================================
+/*
    storage.js — localStorage (JSON), аватары, SVG-иконки карточек, Web Audio
-   ========================================================================== */
+*/
 
-(function (global) {
+   (function (global) {
     "use strict";
 
     var KEYS = {
@@ -91,7 +91,43 @@
 
     function getLeaderboard() {
         var list = safeRead(KEYS.LEADERBOARD, []);
-        return Array.isArray(list) ? list : [];
+        if (!Array.isArray(list)) return [];
+
+        // В старых версиях у игрока могло остаться несколько строк.
+        var players = new Map();
+        list.forEach(function (row) {
+            var key = normalizePlayerKey(row.playerName);
+            var prev = players.get(key);
+            if (!prev) {
+                players.set(key, row);
+                return;
+            }
+
+            // При равном счёте выбираем партию с большим числом пройденных уровней.
+            var better = Number(row.score) > Number(prev.score) ||
+                (Number(row.score) === Number(prev.score) &&
+                 (row.levelsPassed || 0) > (prev.levelsPassed || 0));
+            var best = better ? row : prev;
+            var a = prev.lastRun || prev;
+            var b = row.lastRun || row;
+            var latest = (b.timestamp || 0) > (a.timestamp || 0) ? b : a;
+            players.set(key, Object.assign({}, best, {
+                playerKey: key,
+                playerName: best.playerName.trim(),
+                score: Number(best.score),
+                gamesPlayed: (Number(prev.gamesPlayed) || 1) + (Number(row.gamesPlayed) || 1),
+                lastRun: latest,
+                lastScore: latest.score
+            }));
+        });
+
+        var result = Array.from(players.values());
+        result.sort(function (a, b) {
+            return b.score - a.score || (b.timestamp || 0) - (a.timestamp || 0);
+        });
+        // Повторное чтение уже объединённых записей не увеличивает счётчик.
+        if (result.length < list.length) safeWrite(KEYS.LEADERBOARD, result);
+        return result;
     }
 
     function normalizePlayerKey(name) {
