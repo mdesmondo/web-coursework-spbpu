@@ -161,7 +161,7 @@
             difficulty: selectedDifficulty,
             avatar: selectedAvatar
         });
-        window.location.href = "game.html?" + params.toString();
+        window.location.href = "pages/game.html?" + params.toString();
     });
 
     form.addEventListener("submit", function (ev) {
@@ -205,7 +205,7 @@
             pinError.textContent = "Для входа разрешите хранение данных в браузере.";
             return;
         }
-        window.location.href = "game.html";
+        window.location.href = "pages/game.html";
     });
 
     renderAvatars();

@@ -199,7 +199,7 @@
         if (session && session.playerName) {
             window.location.href = "game.html";
         } else {
-            window.location.href = "index.html";
+            window.location.href = "../index.html";
         }
     });
 

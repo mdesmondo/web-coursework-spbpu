@@ -23,14 +23,14 @@
     }
     if (!session || !session.playerName) {
         // Если игрок открыл game.html напрямую — отправляем на страницу миниавторизации
-        window.location.replace("index.html");
+        window.location.replace("../index.html");
         return;
     }
 
     window.addEventListener("pageshow", function (event) {
         if (event.persisted && !session.practiceMode) {
             var current = NCStorage.getSession();
-            if (!current || current.startedAt !== session.startedAt) window.location.replace("index.html");
+            if (!current || current.startedAt !== session.startedAt) window.location.replace("../index.html");
         }
     });
 
@@ -1071,7 +1071,7 @@
         restartSame.textContent = state.practiceMode ? "Войти для рейтинговой игры" : "Играть снова";
         restartSame.addEventListener("click", function () {
             if (state.practiceMode) {
-                window.location.href = "index.html#authForm";
+                window.location.href = "../index.html#authForm";
                 return;
             }
             window.location.reload();
